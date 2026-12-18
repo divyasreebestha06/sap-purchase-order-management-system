@@ -1,0 +1,98 @@
+managed implementation in class zbp_i_purchaseorder unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_PurchaseOrder alias PurchaseOrder
+persistent table zpo_header
+draft table zpo_header_d
+lock master
+total etag LastChangedAt
+authorization master ( instance )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly ) Ebeln, Netwr, Status, ApproverId, CreatedAt, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory ) Bukrs, Ekorg, Ekgrp, Lifnr, ShortDesc, Waers, Eindt;
+
+  association _Items { create; with draft; }
+  association _AuditLogs { create; }
+
+  action ( features : instance ) submitPO  result [1] $self;
+  action ( features : instance ) approvePO result [1] $self;
+  action ( features : instance ) rejectPO  parameter ZA_PORejectParam result [1] $self;
+
+  determination setInitialStatus on modify { create; }
+  determination recalculateTotalNetValue on modify { field Netwr; }
+
+  validation validateMandatoryFields on save { create; update; }
+  validation validateDeliveryDate    on save { create; update; field Eindt; }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation validateMandatoryFields;
+    validation validateDeliveryDate;
+  }
+
+  mapping for zpo_header
+  {
+    Ebeln              = ebeln;
+    Bukrs              = bukrs;
+    Ekorg              = ekorg;
+    Ekgrp              = ekgrp;
+    Lifnr              = lifnr;
+    ShortDesc          = short_desc;
+    Status             = status;
+    Priority           = priority;
+    Netwr              = netwr;
+    Waers              = waers;
+    Bedat              = bedat;
+    Eindt              = eindt;
+    Ernam              = ernam;
+    ApproverId         = approver_id;
+    ApprovalComment    = approval_comment;
+    CostCenter         = cost_center;
+    CreatedAt          = created_at;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed;
+  }
+}
+
+define behavior for ZI_PurchaseOrderItem alias PurchaseOrderItem
+persistent table zpo_item
+draft table zpo_item_d
+lock dependent by _PurchaseOrder
+authorization dependent by _PurchaseOrder
+{
+  update;
+  delete;
+
+  field ( readonly ) Ebeln, Netwr;
+  field ( mandatory ) Txz01, Menge, Meins, Netpr, Werks;
+
+  association _PurchaseOrder { with draft; }
+
+  determination calculateLineNetValue on modify { field Menge, Netpr; }
+  validation validatePositiveQuantity on save { create; update; field Menge, Netpr; }
+
+  mapping for zpo_item
+  {
+    Ebeln = ebeln;
+    Ebelp = ebelp;
+    Matnr = matnr;
+    Txz01 = txz01;
+    Menge = menge;
+    Meins = meins;
+    Netpr = netpr;
+    Netwr = netwr;
+    Waers = waers;
+    Werks = werks;
+    Lgort = lgort;
+  }
+}

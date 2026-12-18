@@ -1,0 +1,6 @@
+@EndUserText.label: 'Purchase Order Approval OData Service Definition'
+define service ZUI_PURCHASEORDER_O4 {
+  expose ZC_PurchaseOrderTP   as PurchaseOrder;
+  expose ZI_PurchaseOrderItem as PurchaseOrderItem;
+  expose ZI_POApprovalLog     as ApprovalHistory;
+}

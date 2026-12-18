@@ -1,0 +1,23 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_PurchaseOrderTP alias PurchaseOrder
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action submitPO;
+  use action approvePO;
+  use action rejectPO;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _Items { create; with draft; }
+}
