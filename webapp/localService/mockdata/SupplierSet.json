@@ -1,0 +1,47 @@
+[
+  {
+    "Lifnr": "0000100001",
+    "Name1": "TechCore Enterprise Solutions Pvt Ltd",
+    "City": "Bengaluru",
+    "Country": "IN",
+    "Email": "orders@techcore.example.com",
+    "PaymentTerms": "NT30",
+    "Rating": "A+"
+  },
+  {
+    "Lifnr": "0000100002",
+    "Name1": "Apex Industrial Components Ltd",
+    "City": "Pune",
+    "Country": "IN",
+    "Email": "sales@apexindustrial.example.com",
+    "PaymentTerms": "NT45",
+    "Rating": "A"
+  },
+  {
+    "Lifnr": "0000100003",
+    "Name1": "CloudScale Infrastructure Inc",
+    "City": "Hyderabad",
+    "Country": "IN",
+    "Email": "billing@cloudscale.example.com",
+    "PaymentTerms": "NT15",
+    "Rating": "A+"
+  },
+  {
+    "Lifnr": "0000100004",
+    "Name1": "Precision Robotics & Sensors GmbH",
+    "City": "Munich",
+    "Country": "DE",
+    "Email": "procurement@precision-rob.example.com",
+    "PaymentTerms": "NT30",
+    "Rating": "A"
+  },
+  {
+    "Lifnr": "0000100005",
+    "Name1": "Meridian Office & Ergonomics Corp",
+    "City": "Chennai",
+    "Country": "IN",
+    "Email": "supply@meridian.example.com",
+    "PaymentTerms": "NT30",
+    "Rating": "B+"
+  }
+]

@@ -1,0 +1,213 @@
+<mvc:View
+  controllerName="com.enterprise.poapproval.controller.Detail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:uxap="sap.uxap"
+  xmlns:layout="sap.ui.layout"
+  xmlns:f="sap.ui.layout.form">
+  <uxap:ObjectPageLayout
+    id="poObjectPage"
+    showTitleInHeaderContent="true"
+    upperCaseAnchorBar="false">
+    <uxap:headerTitle>
+      <uxap:ObjectPageDynamicHeaderTitle>
+        <uxap:breadcrumbs>
+          <Breadcrumbs>
+            <Link text="Purchase Order Worklist" press=".onNavBack" />
+            <Link text="{= 'PO ' + ${detail>/Ebeln} }" />
+          </Breadcrumbs>
+        </uxap:breadcrumbs>
+
+        <uxap:expandedHeading>
+          <HBox alignItems="Center">
+            <Title text="{= 'Purchase Order ' + ${detail>/Ebeln} }" wrapping="true" class="sapUiSmallMarginEnd" />
+            <ObjectStatus
+              id="detailStatusBadge"
+              text="{detail>/StatusText}"
+              state="{path: 'detail>/Status', formatter: '.formatter.statusState'}"
+              icon="{path: 'detail>/Status', formatter: '.formatter.statusIcon'}" />
+          </HBox>
+        </uxap:expandedHeading>
+
+        <uxap:snappedHeading>
+          <HBox alignItems="Center">
+            <Title text="{= 'PO ' + ${detail>/Ebeln} + ' · ' + ${detail>/VendorName} }" wrapping="true" />
+          </HBox>
+        </uxap:snappedHeading>
+
+        <uxap:expandedContent>
+          <Text text="{detail>/ShortDesc}" />
+        </uxap:expandedContent>
+
+        <uxap:actions>
+          <Button
+            id="btnDetailApprove"
+            text="{i18n>btnApprove}"
+            icon="sap-icon://accept"
+            type="Accept"
+            visible="{ parts: ['detail>/Status', 'session>/isApprover'], formatter: '.formatter.canApproveOrReject' }"
+            press=".onApprovePress" />
+          <Button
+            id="btnDetailReject"
+            text="{i18n>btnReject}"
+            icon="sap-icon://decline"
+            type="Reject"
+            visible="{ parts: ['detail>/Status', 'session>/isApprover'], formatter: '.formatter.canApproveOrReject' }"
+            press=".onRejectPress" />
+          <Button
+            id="btnDetailSubmit"
+            text="{i18n>btnSubmit}"
+            icon="sap-icon://paper-plane"
+            type="Emphasized"
+            visible="{ parts: ['detail>/Status', 'session>/isEmployee'], formatter: '.formatter.canSubmit' }"
+            press=".onSubmitPress" />
+          <Button
+            id="btnDetailEdit"
+            text="{i18n>btnEdit}"
+            icon="sap-icon://edit"
+            type="Default"
+            visible="{ parts: ['detail>/Status', 'session>/isEmployee'], formatter: '.formatter.canEdit' }"
+            press=".onEditPress" />
+          <Button
+            id="btnDetailDelete"
+            text="{i18n>btnDelete}"
+            icon="sap-icon://delete"
+            type="Transparent"
+            visible="{ parts: ['detail>/Status', 'session>/isEmployee'], formatter: '.formatter.canDelete' }"
+            press=".onDeletePress" />
+          <Button
+            id="btnDetailBack"
+            text="Back"
+            icon="sap-icon://nav-back"
+            type="Transparent"
+            press=".onNavBack" />
+        </uxap:actions>
+      </uxap:ObjectPageDynamicHeaderTitle>
+    </uxap:headerTitle>
+
+    <uxap:headerContent>
+      <layout:HorizontalLayout allowWrapping="true">
+        <layout:VerticalLayout class="sapUiMediumMarginEnd">
+          <ObjectAttribute title="Vendor (LIFNR)" text="{= ${detail>/VendorName} + ' (' + ${detail>/Lifnr} + ')' }" />
+          <ObjectAttribute title="Company / Purch. Org" text="{= ${detail>/Bukrs} + ' / ' + ${detail>/Ekorg} + ' (Grp ' + ${detail>/Ekgrp} + ')' }" />
+          <ObjectAttribute title="Cost Center" text="{detail>/CostCenter}" />
+        </layout:VerticalLayout>
+        <layout:VerticalLayout class="sapUiMediumMarginEnd">
+          <ObjectAttribute title="Created By (ERNAM)" text="{detail>/Ernam}" />
+          <ObjectAttribute title="Document Date" text="{detail>/Bedat}" />
+          <ObjectAttribute title="Requested Delivery" text="{detail>/Eindt}" />
+        </layout:VerticalLayout>
+        <layout:VerticalLayout>
+          <Label text="Total Net Order Value" />
+          <ObjectNumber
+            number="{path: 'detail>/Netwr', formatter: '.formatter.formatCurrency'}"
+            unit="{detail>/Waers}"
+            emphasized="true"
+            state="Information" />
+          <ObjectStatus
+            title="Priority"
+            text="{detail>/Priority}"
+            state="{path: 'detail>/Priority', formatter: '.formatter.priorityState'}"
+            class="sapUiTinyMarginTop" />
+        </layout:VerticalLayout>
+      </layout:HorizontalLayout>
+    </uxap:headerContent>
+
+    <uxap:sections>
+      <uxap:ObjectPageSection title="General &amp; Supplier Details" titleUppercase="false">
+        <uxap:subSections>
+          <uxap:ObjectPageSubSection>
+            <uxap:blocks>
+              <f:SimpleForm
+                editable="false"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+                columnsXL="2" columnsL="2" columnsM="1">
+                <f:content>
+                  <Label text="Order Description" />
+                  <Text text="{detail>/ShortDesc}" />
+                  <Label text="Workflow Comment" />
+                  <Text text="{detail>/ApprovalComment}" />
+                  <Label text="Approver ID" />
+                  <Text text="{= ${detail>/ApproverId} || 'Pending Assignment' }" />
+                  <Label text="Supplier Email" />
+                  <Text text="{detail>/ToSupplier/Email}" />
+                  <Label text="Supplier Location" />
+                  <Text text="{= ${detail>/ToSupplier/City} + ', ' + ${detail>/ToSupplier/Country} }" />
+                  <Label text="Payment Terms &amp; Rating" />
+                  <Text text="{= ${detail>/ToSupplier/PaymentTerms} + ' · Vendor Rating: ' + ${detail>/ToSupplier/Rating} }" />
+                </f:content>
+              </f:SimpleForm>
+            </uxap:blocks>
+          </uxap:ObjectPageSubSection>
+        </uxap:subSections>
+      </uxap:ObjectPageSection>
+
+      <uxap:ObjectPageSection title="Line Items (EKPO)" titleUppercase="false">
+        <uxap:subSections>
+          <uxap:ObjectPageSubSection>
+            <uxap:blocks>
+              <Table
+                id="detailItemsTable"
+                items="{detail>/items}"
+                noDataText="No line items found for this Purchase Order.">
+                <columns>
+                  <Column width="5rem"><Text text="Item" /></Column>
+                  <Column width="8rem"><Text text="Material" /></Column>
+                  <Column><Text text="Short Description" /></Column>
+                  <Column width="7rem" hAlign="End"><Text text="Quantity" /></Column>
+                  <Column width="8rem" hAlign="End"><Text text="Unit Price" /></Column>
+                  <Column width="9rem" hAlign="End"><Text text="Line Total" /></Column>
+                  <Column width="7rem" minScreenWidth="Tablet" demandPopin="true"><Text text="Plant / Loc" /></Column>
+                </columns>
+                <items>
+                  <ColumnListItem>
+                    <cells>
+                      <Text text="{detail>Ebelp}" />
+                      <Text text="{detail>Matnr}" />
+                      <Text text="{detail>Txz01}" />
+                      <Text text="{ parts: ['detail>Menge', 'detail>Meins'], formatter: '.formatter.formatQuantity' }" />
+                      <ObjectNumber number="{path: 'detail>Netpr', formatter: '.formatter.formatCurrency'}" unit="{detail>/Waers}" />
+                      <ObjectNumber number="{path: 'detail>Netwr', formatter: '.formatter.formatCurrency'}" unit="{detail>/Waers}" emphasized="true" />
+                      <Text text="{= ${detail>Werks} + ' / ' + ${detail>Lgort} }" />
+                    </cells>
+                  </ColumnListItem>
+                </items>
+              </Table>
+            </uxap:blocks>
+          </uxap:ObjectPageSubSection>
+        </uxap:subSections>
+      </uxap:ObjectPageSection>
+
+      <uxap:ObjectPageSection title="Approval Workflow Audit Trail" titleUppercase="false">
+        <uxap:subSections>
+          <uxap:ObjectPageSubSection>
+            <uxap:blocks>
+              <List
+                id="detailHistoryList"
+                items="{detail>/history}"
+                noDataText="No workflow history recorded.">
+                <CustomListItem class="poAuditRow">
+                  <HBox justifyContent="SpaceBetween" alignItems="Start" class="sapUiSmallMarginBeginEnd sapUiTinyMarginTopBottom">
+                    <VBox>
+                      <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+                        <ObjectStatus
+                          text="{detail>Action}"
+                          state="{path: 'detail>Action', formatter: '.formatter.actionState'}"
+                          icon="{path: 'detail>Action', formatter: '.formatter.actionIcon'}"
+                          class="sapUiSmallMarginEnd" />
+                        <Text text="{= ${detail>ActorId} + ' (' + ${detail>ActorRole} + ')' }" class="sapMObjectIdentifierTitle" />
+                      </HBox>
+                      <Text text="{detail>Comments}" wrapping="true" />
+                    </VBox>
+                    <Text text="{path: 'detail>Timestamp', formatter: '.formatter.formatTimestamp'}" />
+                  </HBox>
+                </CustomListItem>
+              </List>
+            </uxap:blocks>
+          </uxap:ObjectPageSubSection>
+        </uxap:subSections>
+      </uxap:ObjectPageSection>
+    </uxap:sections>
+  </uxap:ObjectPageLayout>
+</mvc:View>

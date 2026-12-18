@@ -1,0 +1,59 @@
+<mvc:View
+  controllerName="com.enterprise.poapproval.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  displayBlock="true">
+  <VBox height="100%" width="100%" renderType="Bare">
+    <f:ShellBar
+      id="shellBar"
+      class="poShellBar"
+      title="{i18n>shellTitle}"
+      secondTitle="{i18n>shellSubTitle}"
+      homeIcon="assets/sap-po-logo.svg"
+      showCopilot="false"
+      showSearch="false"
+      showNotifications="false"
+      homeIconPressed=".onHomePress">
+      <f:profile>
+        <Avatar
+          initials="{session>/initials}"
+          displaySize="XS"
+          backgroundColor="Accent6"
+          tooltip="{session>/userName}" />
+      </f:profile>
+    </f:ShellBar>
+
+    <OverflowToolbar class="sapUiTinyMarginTopBottom sapUiSmallMarginBeginEnd poRoleBanner" design="Solid">
+      <ObjectStatus
+        id="activeRoleBadge"
+        text="{= 'Active Role: ' + ${session>/userName} }"
+        icon="{= ${session>/isApprover} ? 'sap-icon://approvals' : 'sap-icon://employee' }"
+        state="{= ${session>/isApprover} ? 'Success' : 'Information' }" />
+      <ToolbarSpacer />
+      <Label text="Switch Role:" labelFor="roleSwitcher" class="sapUiTinyMarginEnd" />
+      <SegmentedButton
+        id="roleSwitcher"
+        selectedKey="{session>/role}"
+        selectionChange=".onRoleChange">
+        <items>
+          <SegmentedButtonItem key="Employee" text="{i18n>roleEmployee}" icon="sap-icon://employee" />
+          <SegmentedButtonItem key="Approver" text="{i18n>roleApprover}" icon="sap-icon://approvals" />
+        </items>
+      </SegmentedButton>
+      <Button
+        id="btnResetDemo"
+        text="{i18n>btnResetDemo}"
+        icon="sap-icon://reset"
+        type="Transparent"
+        press=".onResetDemoData"
+        tooltip="Restore initial sample purchase orders" />
+    </OverflowToolbar>
+
+    <App id="rootApp" height="100%">
+      <layoutData>
+        <FlexItemData growFactor="1" minHeight="0" />
+      </layoutData>
+    </App>
+  </VBox>
+</mvc:View>

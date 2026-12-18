@@ -1,0 +1,129 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.ui.layout.form">
+  <Dialog
+    id="createEditPODialog"
+    title="{poForm>/title}"
+    contentWidth="56rem"
+    resizable="true"
+    draggable="true">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <f:SimpleForm
+          editable="true"
+          layout="ResponsiveGridLayout"
+          labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+          columnsXL="2" columnsL="2" columnsM="1">
+          <f:content>
+            <Label text="Vendor / Supplier" required="true" />
+            <Select selectedKey="{poForm>/Lifnr}" items="{/SupplierSet}">
+              <core:Item key="{Lifnr}" text="{= ${Name1} + ' (' + ${Lifnr} + ')' }" />
+            </Select>
+
+            <Label text="Order Description" required="true" />
+            <Input id="inpShortDesc" value="{poForm>/ShortDesc}" placeholder="e.g., Cloud Server Expansion Q1" maxLength="120" />
+
+            <Label text="Company Code" required="true" />
+            <Select selectedKey="{poForm>/Bukrs}">
+              <core:Item key="1000" text="1000 · India HQ" />
+              <core:Item key="2000" text="2000 · US / Global" />
+            </Select>
+
+            <Label text="Purchasing Org" required="true" />
+            <Select selectedKey="{poForm>/Ekorg}">
+              <core:Item key="1000" text="1000 · Domestic Procurement" />
+              <core:Item key="US01" text="US01 · Global Sourcing" />
+            </Select>
+
+            <Label text="Purchasing Group" required="true" />
+            <Select selectedKey="{poForm>/Ekgrp}">
+              <core:Item key="001" text="001 · IT &amp; Cloud" />
+              <core:Item key="002" text="002 · Manufacturing &amp; Facilities" />
+              <core:Item key="003" text="003 · Logistics &amp; Automation" />
+            </Select>
+
+            <Label text="Priority" required="true" />
+            <Select selectedKey="{poForm>/Priority}">
+              <core:Item key="High" text="High" />
+              <core:Item key="Medium" text="Medium" />
+              <core:Item key="Low" text="Low" />
+            </Select>
+
+            <Label text="Currency" required="true" />
+            <Select selectedKey="{poForm>/Waers}">
+              <core:Item key="INR" text="INR · Indian Rupee" />
+              <core:Item key="USD" text="USD · US Dollar" />
+              <core:Item key="EUR" text="EUR · Euro" />
+            </Select>
+
+            <Label text="Delivery Date" required="true" />
+            <DatePicker
+              id="inpDeliveryDate"
+              value="{poForm>/Eindt}"
+              valueFormat="yyyy-MM-dd"
+              displayFormat="yyyy-MM-dd" />
+
+            <Label text="Cost Center" />
+            <Input value="{poForm>/CostCenter}" placeholder="CC-IT-101" />
+
+            <Label text="Justification / Notes" />
+            <Input value="{poForm>/ApprovalComment}" placeholder="Business justification for approver..." />
+          </f:content>
+        </f:SimpleForm>
+
+        <Toolbar class="sapUiSmallMarginTop">
+          <Title text="Line Items (EKPO)" level="H4" />
+          <ToolbarSpacer />
+          <ObjectNumber
+            number="{poForm>/totalNetwr}"
+            unit="{poForm>/Waers}"
+            emphasized="true"
+            class="sapUiSmallMarginEnd" />
+          <Button text="Add Line Item" icon="sap-icon://add" type="Transparent" press=".onAddFormItem" />
+        </Toolbar>
+
+        <Table items="{poForm>/items}" noDataText="Add at least one line item">
+          <columns>
+            <Column width="4.5rem"><Text text="Item" /></Column>
+            <Column width="8rem"><Text text="Material" /></Column>
+            <Column><Text text="Description *" /></Column>
+            <Column width="5.5rem"><Text text="Qty *" /></Column>
+            <Column width="5rem"><Text text="UoM" /></Column>
+            <Column width="7.5rem"><Text text="Unit Price *" /></Column>
+            <Column width="7.5rem" hAlign="End"><Text text="Line Total" /></Column>
+            <Column width="3.5rem"><Text text="" /></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <Text text="{poForm>Ebelp}" />
+                <Input value="{poForm>Matnr}" />
+                <Input value="{poForm>Txz01}" placeholder="Item short text" />
+                <Input value="{poForm>Menge}" type="Number" change=".onFormItemChange" liveChange=".onFormItemChange" />
+                <Input value="{poForm>Meins}" maxLength="3" />
+                <Input value="{poForm>Netpr}" type="Number" change=".onFormItemChange" liveChange=".onFormItemChange" />
+                <ObjectNumber number="{poForm>Netwr}" unit="{poForm>/Waers}" />
+                <Button icon="sap-icon://delete" type="Transparent" press=".onRemoveFormItem" tooltip="Remove item" />
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </content>
+    <buttons>
+      <Button
+        id="btnSaveDraftPO"
+        text="{= ${poForm>/mode} === 'edit' ? 'Save Changes' : 'Save as Draft' }"
+        type="Default"
+        press=".onSaveDraftPO" />
+      <Button
+        id="btnSubmitCreatedPO"
+        text="Save &amp; Submit for Approval"
+        type="Emphasized"
+        visible="{= ${poForm>/mode} === 'create' }"
+        press=".onSaveAndSubmitPO" />
+      <Button text="Cancel" type="Transparent" press=".onCloseCreateDialog" />
+    </buttons>
+  </Dialog>
+</core:FragmentDefinition>

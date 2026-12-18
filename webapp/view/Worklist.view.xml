@@ -1,0 +1,212 @@
+<mvc:View
+  controllerName="com.enterprise.poapproval.controller.Worklist"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:core="sap.ui.core">
+  <f:DynamicPage id="worklistPage" headerExpanded="true" showFooter="false">
+    <f:title>
+      <f:DynamicPageTitle>
+        <f:heading>
+          <Title text="Purchase Order Worklist" level="H2" />
+        </f:heading>
+        <f:snappedContent>
+          <Text text="{= 'Showing ' + ${kpi>/filteredCount} + ' of ' + ${kpi>/totalCount} + ' Purchase Orders' }" />
+        </f:snappedContent>
+        <f:actions>
+          <Button
+            id="btnCreatePO"
+            text="{i18n>btnCreatePO}"
+            icon="sap-icon://add"
+            type="Emphasized"
+            enabled="{session>/isEmployee}"
+            tooltip="{= ${session>/isEmployee} ? 'Create a new Purchase Order' : 'Switch to Employee (Buyer) role to create Purchase Orders' }"
+            press=".onOpenCreateDialog" />
+          <Button
+            id="btnRefreshList"
+            text="{i18n>btnRefresh}"
+            icon="sap-icon://refresh"
+            type="Transparent"
+            press=".onRefresh" />
+        </f:actions>
+      </f:DynamicPageTitle>
+    </f:title>
+
+    <f:header>
+      <f:DynamicPageHeader pinnable="true">
+        <VBox>
+          <HBox wrap="Wrap" class="poKpiCardGrid sapUiSmallMarginBottom">
+            <VBox class="poKpiTile poKpiTotal">
+              <Text text="Total Orders" class="poKpiLabel" />
+              <Text id="kpiTotalCount" text="{kpi>/totalCount}" class="poKpiValue" />
+            </VBox>
+            <VBox class="poKpiTile poKpiPending">
+              <Text text="Pending Approval" class="poKpiLabel" />
+              <Text id="kpiPendingCount" text="{kpi>/pendingCount}" class="poKpiValue" />
+            </VBox>
+            <VBox class="poKpiTile poKpiApproved">
+              <Text text="Approved Orders" class="poKpiLabel" />
+              <Text id="kpiApprovedCount" text="{kpi>/approvedCount}" class="poKpiValue" />
+            </VBox>
+            <VBox class="poKpiTile poKpiRejected">
+              <Text text="Rejected Orders" class="poKpiLabel" />
+              <Text id="kpiRejectedCount" text="{kpi>/rejectedCount}" class="poKpiValue" />
+            </VBox>
+            <VBox class="poKpiTile poKpiPending">
+              <Text text="Pending Value (INR Eq.)" class="poKpiLabel" />
+              <Text id="kpiPendingValue" text="{kpi>/pendingValueText}" class="poKpiValue" />
+            </VBox>
+          </HBox>
+
+          <OverflowToolbar design="Transparent">
+            <SearchField
+              id="poSearchField"
+              width="20rem"
+              placeholder="Search PO #, Vendor, Description..."
+              search=".onSearch"
+              liveChange=".onSearchLive" />
+            <Select
+              id="companyFilter"
+              selectedKey="{filter>/bukrs}"
+              change=".onFilterChange"
+              width="11rem">
+              <core:Item key="ALL" text="All Companies" />
+              <core:Item key="1000" text="1000 · India HQ" />
+              <core:Item key="2000" text="2000 · US / Global" />
+            </Select>
+            <Select
+              id="priorityFilter"
+              selectedKey="{filter>/priority}"
+              change=".onFilterChange"
+              width="10rem">
+              <core:Item key="ALL" text="All Priorities" />
+              <core:Item key="High" text="High Priority" />
+              <core:Item key="Medium" text="Medium Priority" />
+              <core:Item key="Low" text="Low Priority" />
+            </Select>
+            <Select
+              id="sortSelect"
+              selectedKey="{filter>/sortBy}"
+              change=".onSortChange"
+              width="12rem">
+              <core:Item key="Bedat_desc" text="Newest Date First" />
+              <core:Item key="Netwr_desc" text="Highest Value First" />
+              <core:Item key="Netwr_asc" text="Lowest Value First" />
+              <core:Item key="Ebeln_asc" text="PO Number Asc" />
+            </Select>
+            <Button
+              text="Clear Filters"
+              icon="sap-icon://clear-filter"
+              type="Transparent"
+              press=".onClearFilters" />
+          </OverflowToolbar>
+        </VBox>
+      </f:DynamicPageHeader>
+    </f:header>
+
+    <f:content>
+      <VBox>
+        <IconTabBar
+          id="statusTabBar"
+          selectedKey="{filter>/status}"
+          select=".onTabSelect"
+          expandable="false"
+          class="sapUiResponsiveContentPadding">
+          <items>
+            <IconTabFilter key="ALL" text="{i18n>tabAll}" count="{kpi>/totalCount}" icon="sap-icon://list" iconColor="Neutral" />
+            <IconTabFilter key="P" text="{i18n>tabPending}" count="{kpi>/pendingCount}" icon="sap-icon://pending" iconColor="Critical" />
+            <IconTabFilter key="A" text="{i18n>tabApproved}" count="{kpi>/approvedCount}" icon="sap-icon://accept" iconColor="Positive" />
+            <IconTabFilter key="R" text="{i18n>tabRejected}" count="{kpi>/rejectedCount}" icon="sap-icon://decline" iconColor="Negative" />
+            <IconTabFilter key="D" text="{i18n>tabDraft}" count="{kpi>/draftCount}" icon="sap-icon://edit" iconColor="Default" />
+          </items>
+        </IconTabBar>
+
+        <Table
+          id="poTable"
+          items="{
+            path: '/PurchaseOrderSet',
+            sorter: { path: 'Bedat', descending: true },
+            events: {
+              dataReceived: '.onTableDataReceived'
+            }
+          }"
+          growing="true"
+          growingThreshold="25"
+          noDataText="No Purchase Orders match your active filters."
+          mode="None">
+          <headerToolbar>
+            <OverflowToolbar>
+              <Title text="Purchase Orders ({kpi>/filteredCount})" level="H3" />
+              <ToolbarSpacer />
+              <Text
+                visible="{session>/isApprover}"
+                text="Approver Mode: Click Approve / Reject or open a row for full line-item inspection" />
+              <Text
+                visible="{session>/isEmployee}"
+                text="Employee Mode: Create drafts, edit rejected POs, and submit for approval" />
+            </OverflowToolbar>
+          </headerToolbar>
+
+          <columns>
+            <Column width="9rem"><Text text="PO Number" /></Column>
+            <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Vendor &amp; Description" /></Column>
+            <Column width="6rem" minScreenWidth="Desktop" demandPopin="true"><Text text="Co. Code" /></Column>
+            <Column width="6.5rem" minScreenWidth="Tablet" demandPopin="true"><Text text="Priority" /></Column>
+            <Column width="10rem" hAlign="End"><Text text="Net Value" /></Column>
+            <Column width="7.5rem" minScreenWidth="Desktop" demandPopin="true"><Text text="Delivery Date" /></Column>
+            <Column width="9.5rem"><Text text="Status" /></Column>
+            <Column width="11rem" hAlign="End"><Text text="Workflow Actions" /></Column>
+          </columns>
+
+          <items>
+            <ColumnListItem type="Navigation" press=".onSelectPO">
+              <cells>
+                <ObjectIdentifier title="{Ebeln}" text="{= 'By ' + ${Ernam} }" />
+                <VBox>
+                  <Text text="{VendorName}" class="sapMObjectIdentifierTitle" />
+                  <Text text="{ShortDesc}" wrapping="true" />
+                </VBox>
+                <Text text="{Bukrs}" />
+                <ObjectStatus
+                  text="{Priority}"
+                  state="{path: 'Priority', formatter: '.formatter.priorityState'}" />
+                <ObjectNumber
+                  number="{path: 'Netwr', formatter: '.formatter.formatCurrency'}"
+                  unit="{Waers}"
+                  emphasized="true" />
+                <Text text="{Eindt}" />
+                <ObjectStatus
+                  text="{StatusText}"
+                  state="{path: 'Status', formatter: '.formatter.statusState'}"
+                  icon="{path: 'Status', formatter: '.formatter.statusIcon'}" />
+                <HBox justifyContent="End" renderType="Bare">
+                  <Button
+                    icon="sap-icon://accept"
+                    type="Accept"
+                    tooltip="Approve PO"
+                    visible="{ parts: ['Status', 'session>/isApprover'], formatter: '.formatter.canApproveOrReject' }"
+                    press=".onQuickApprove"
+                    class="sapUiTinyMarginEnd" />
+                  <Button
+                    icon="sap-icon://decline"
+                    type="Reject"
+                    tooltip="Reject PO"
+                    visible="{ parts: ['Status', 'session>/isApprover'], formatter: '.formatter.canApproveOrReject' }"
+                    press=".onQuickReject"
+                    class="sapUiTinyMarginEnd" />
+                  <Button
+                    icon="sap-icon://paper-plane"
+                    type="Emphasized"
+                    text="Submit"
+                    tooltip="Submit for Approval"
+                    visible="{ parts: ['Status', 'session>/isEmployee'], formatter: '.formatter.canSubmit' }"
+                    press=".onQuickSubmit" />
+                </HBox>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAP Purchase Order Approval (MockServer Mode)</title>
+  <script
+    id="sap-ui-bootstrap"
+    src="https://ui5.sap.com/1.120/resources/sap-ui-core.js"
+    data-sap-ui-theme="sap_horizon"
+    data-sap-ui-resourceroots='{
+      "com.enterprise.poapproval": "./"
+    }'
+    data-sap-ui-oninit="module:com/enterprise/poapproval/localService/initMockServer"
+    data-sap-ui-compatVersion="edge"
+    data-sap-ui-async="true"
+    data-sap-ui-xx-componentPreload="off"
+    data-sap-ui-frameOptions="trusted">
+  </script>
+</head>
+<body class="sapUiBody sapUiSizeCompact" id="content">
+  <div
+    data-sap-ui-component
+    data-name="com.enterprise.poapproval"
+    data-id="container"
+    data-settings='{"id": "poapproval"}'>
+  </div>
+</body>
+</html>

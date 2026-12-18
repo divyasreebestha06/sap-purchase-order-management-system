@@ -1,0 +1,146 @@
+[
+  {
+    "LogId": "LOG-0001",
+    "Ebeln": "4500001001",
+    "Action": "CREATED",
+    "ActorId": "BUYER_DIVYA",
+    "ActorRole": "Employee",
+    "Comments": "Created PO with 2 infrastructure line items.",
+    "Timestamp": "2026-12-10T09:15:00Z"
+  },
+  {
+    "LogId": "LOG-0002",
+    "Ebeln": "4500001001",
+    "Action": "SUBMITTED",
+    "ActorId": "BUYER_DIVYA",
+    "ActorRole": "Employee",
+    "Comments": "Submitted for procurement manager approval.",
+    "Timestamp": "2026-12-10T10:05:00Z"
+  },
+  {
+    "LogId": "LOG-0003",
+    "Ebeln": "4500001002",
+    "Action": "CREATED",
+    "ActorId": "BUYER_ARJUN",
+    "ActorRole": "Employee",
+    "Comments": "Created spare parts PO for Plant 1100.",
+    "Timestamp": "2026-12-11T11:20:00Z"
+  },
+  {
+    "LogId": "LOG-0004",
+    "Ebeln": "4500001002",
+    "Action": "SUBMITTED",
+    "ActorId": "BUYER_ARJUN",
+    "ActorRole": "Employee",
+    "Comments": "Submitted against annual maintenance budget.",
+    "Timestamp": "2026-12-11T11:45:00Z"
+  },
+  {
+    "LogId": "LOG-0005",
+    "Ebeln": "4500001003",
+    "Action": "CREATED",
+    "ActorId": "BUYER_DIVYA",
+    "ActorRole": "Employee",
+    "Comments": "Created cloud licensing PO.",
+    "Timestamp": "2026-12-04T08:30:00Z"
+  },
+  {
+    "LogId": "LOG-0006",
+    "Ebeln": "4500001003",
+    "Action": "SUBMITTED",
+    "ActorId": "BUYER_DIVYA",
+    "ActorRole": "Employee",
+    "Comments": "Routed for CapEx approval.",
+    "Timestamp": "2026-12-04T09:00:00Z"
+  },
+  {
+    "LogId": "LOG-0007",
+    "Ebeln": "4500001003",
+    "Action": "APPROVED",
+    "ActorId": "MGR_ROHAN",
+    "ActorRole": "Approver",
+    "Comments": "Approved within FY26 Digital Transformation CapEx.",
+    "Timestamp": "2026-12-05T14:10:00Z"
+  },
+  {
+    "LogId": "LOG-0008",
+    "Ebeln": "4500001004",
+    "Action": "CREATED",
+    "ActorId": "BUYER_ARJUN",
+    "ActorRole": "Employee",
+    "Comments": "Created warehouse scanner PO.",
+    "Timestamp": "2026-12-02T13:00:00Z"
+  },
+  {
+    "LogId": "LOG-0009",
+    "Ebeln": "4500001004",
+    "Action": "SUBMITTED",
+    "ActorId": "BUYER_ARJUN",
+    "ActorRole": "Employee",
+    "Comments": "Submitted with vendor quotation.",
+    "Timestamp": "2026-12-02T13:30:00Z"
+  },
+  {
+    "LogId": "LOG-0010",
+    "Ebeln": "4500001004",
+    "Action": "APPROVED",
+    "ActorId": "MGR_ROHAN",
+    "ActorRole": "Approver",
+    "Comments": "Verified vendor quotation and ISO compliance.",
+    "Timestamp": "2026-12-03T16:40:00Z"
+  },
+  {
+    "LogId": "LOG-0011",
+    "Ebeln": "4500001005",
+    "Action": "CREATED",
+    "ActorId": "BUYER_DIVYA",
+    "ActorRole": "Employee",
+    "Comments": "Created ergonomic workstation PO.",
+    "Timestamp": "2026-12-07T10:15:00Z"
+  },
+  {
+    "LogId": "LOG-0012",
+    "Ebeln": "4500001005",
+    "Action": "SUBMITTED",
+    "ActorId": "BUYER_DIVYA",
+    "ActorRole": "Employee",
+    "Comments": "Submitted for facilities approval.",
+    "Timestamp": "2026-12-07T10:30:00Z"
+  },
+  {
+    "LogId": "LOG-0013",
+    "Ebeln": "4500001005",
+    "Action": "REJECTED",
+    "ActorId": "MGR_ROHAN",
+    "ActorRole": "Approver",
+    "Comments": "Unit price exceeds negotiated rate-contract cap by 14%. Revise quote.",
+    "Timestamp": "2026-12-08T15:25:00Z"
+  },
+  {
+    "LogId": "LOG-0014",
+    "Ebeln": "4500001006",
+    "Action": "CREATED",
+    "ActorId": "BUYER_DIVYA",
+    "ActorRole": "Employee",
+    "Comments": "Saved initial draft for IT onboarding laptops.",
+    "Timestamp": "2026-12-16T09:00:00Z"
+  },
+  {
+    "LogId": "LOG-0015",
+    "Ebeln": "4500001007",
+    "Action": "CREATED",
+    "ActorId": "BUYER_ARJUN",
+    "ActorRole": "Employee",
+    "Comments": "Created APM renewal PO.",
+    "Timestamp": "2026-12-15T14:10:00Z"
+  },
+  {
+    "LogId": "LOG-0016",
+    "Ebeln": "4500001007",
+    "Action": "SUBMITTED",
+    "ActorId": "BUYER_ARJUN",
+    "ActorRole": "Employee",
+    "Comments": "Urgent renewal prior to year-end license expiration.",
+    "Timestamp": "2026-12-15T14:30:00Z"
+  }
+]
