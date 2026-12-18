@@ -1,0 +1,26 @@
+{
+  "name": "sap-purchase-order-management-system",
+  "version": "1.0.0",
+  "description": "SAP Purchase Order Approval & Management System built with SAPUI5, OData V2 simulation, and S/4HANA ABAP RAP/CDS reference artifacts",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test tests/api.test.js",
+    "test:e2e": "python tests/e2e_ui_test.py"
+  },
+  "keywords": [
+    "SAP",
+    "SAPUI5",
+    "SAP Fiori",
+    "ABAP",
+    "ABAP RAP",
+    "CDS Views",
+    "OData V2",
+    "Purchase Order Approval"
+  ],
+  "author": "Divya Sree Bestha",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
