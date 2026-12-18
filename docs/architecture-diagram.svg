@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f8fc"/>
+      <stop offset="100%" stop-color="#eaf1f8"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1d2d3e" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#0a6ed1"/>
+    </marker>
+    <marker id="arrowDashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#5b738b"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="620" rx="14" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <text x="560" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#1d2d3e">
+    SAP Purchase Order Approval &amp; Management System — Architecture
+  </text>
+  <text x="560" y="64" text-anchor="middle" font-size="13" fill="#556b82">
+    SAPUI5 Fiori Horizon Frontend · OData V2 Service Layer · S/4HANA ABAP RAP &amp; CDS Reference Blueprint
+  </text>
+
+  <!-- Layer 1: Presentation Layer (SAPUI5) -->
+  <rect x="40" y="92" width="310" height="405" rx="12" fill="#ffffff" stroke="#0a6ed1" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="40" y="92" width="310" height="42" rx="12" fill="#0a6ed1"/>
+  <rect x="40" y="118" width="310" height="16" fill="#0a6ed1"/>
+  <text x="195" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1. Presentation Layer (SAPUI5 / Fiori)</text>
+
+  <rect x="60" y="150" width="270" height="68" rx="8" fill="#f0f6ff" stroke="#b8d6f5"/>
+  <text x="195" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#0a6ed1">Fiori ShellBar &amp; Role Context</text>
+  <text x="195" y="192" text-anchor="middle" font-size="11" fill="#32465a">Employee (BUYER_DIVYA) / Approver (MGR_ROHAN)</text>
+  <text x="195" y="208" text-anchor="middle" font-size="11" fill="#32465a">Propagates X-SAP-Role &amp; X-SAP-User headers</text>
+
+  <rect x="60" y="232" width="270" height="82" rx="8" fill="#f0f6ff" stroke="#b8d6f5"/>
+  <text x="195" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#0a6ed1">DynamicPage Worklist &amp; KPIs</text>
+  <text x="195" y="274" text-anchor="middle" font-size="11" fill="#32465a">IconTabBar Status Tabs · Live Search &amp; Sort</text>
+  <text x="195" y="290" text-anchor="middle" font-size="11" fill="#32465a">Company Code &amp; Priority Filters</text>
+  <text x="195" y="306" text-anchor="middle" font-size="11" fill="#32465a">Create PO Dialog (Multi-Item EKPO Editor)</text>
+
+  <rect x="60" y="328" width="270" height="74" rx="8" fill="#f0f6ff" stroke="#b8d6f5"/>
+  <text x="195" y="351" text-anchor="middle" font-size="13" font-weight="700" fill="#0a6ed1">ObjectPage Detail &amp; Audit Trail</text>
+  <text x="195" y="370" text-anchor="middle" font-size="11" fill="#32465a">Header KPIs · Supplier Info · Line Items</text>
+  <text x="195" y="386" text-anchor="middle" font-size="11" fill="#32465a">Approve / Reject / Submit / Edit Actions</text>
+
+  <rect x="60" y="416" width="270" height="62" rx="8" fill="#eefaf2" stroke="#9fd8b5"/>
+  <text x="195" y="439" text-anchor="middle" font-size="12" font-weight="700" fill="#107e3e">ODataModel (V2) &amp; MockServer</text>
+  <text x="195" y="457" text-anchor="middle" font-size="11" fill="#32465a">index.html (Live Node OData) · mockServer.html</text>
+  <text x="195" y="471" text-anchor="middle" font-size="10" fill="#556b82">metadata.xml ($metadata EDMX)</text>
+
+  <!-- Layer 2: Local Executable OData V2 Backend -->
+  <rect x="405" y="92" width="310" height="405" rx="12" fill="#ffffff" stroke="#107e3e" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="405" y="92" width="310" height="42" rx="12" fill="#107e3e"/>
+  <rect x="405" y="118" width="310" height="16" fill="#107e3e"/>
+  <text x="560" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2. Executable OData V2 Server (Node.js)</text>
+
+  <rect x="425" y="150" width="270" height="80" rx="8" fill="#eefaf2" stroke="#a6dec0"/>
+  <text x="560" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#107e3e">OData V2 Protocol Engine</text>
+  <text x="560" y="191" text-anchor="middle" font-size="11" fill="#32465a">/sap/opu/odata/sap/Z_MM_PO_APPROVAL_SRV</text>
+  <text x="560" y="207" text-anchor="middle" font-size="11" fill="#32465a">$metadata · $filter · $orderby · $expand · $top</text>
+  <text x="560" y="222" text-anchor="middle" font-size="11" fill="#32465a">CSRF Token Fetch &amp; SAP Error Envelope</text>
+
+  <rect x="425" y="244" width="270" height="148" rx="8" fill="#eefaf2" stroke="#a6dec0"/>
+  <text x="560" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#107e3e">PO Workflow &amp; Validation Engine</text>
+  <text x="560" y="286" text-anchor="middle" font-size="11" fill="#32465a">• State Machine: Draft → Pending → Approved/Rejected</text>
+  <text x="560" y="304" text-anchor="middle" font-size="11" fill="#32465a">• RBAC Enforcement (Employee vs Approver)</text>
+  <text x="560" y="322" text-anchor="middle" font-size="11" fill="#32465a">• Segregation of Duties (Creator ≠ Approver)</text>
+  <text x="560" y="340" text-anchor="middle" font-size="11" fill="#32465a">• Reject Reason ≥ 10 chars &amp; Delivery Date Guard</text>
+  <text x="560" y="358" text-anchor="middle" font-size="11" fill="#32465a">• Immutable Approved PO Lock</text>
+  <text x="560" y="376" text-anchor="middle" font-size="11" fill="#32465a">• Function Imports: SubmitPO, ApprovePO, RejectPO</text>
+
+  <rect x="425" y="406" width="270" height="72" rx="8" fill="#f7f9fb" stroke="#cbd5e1"/>
+  <text x="560" y="428" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2d3e">Enterprise Seed Dataset</text>
+  <text x="560" y="447" text-anchor="middle" font-size="11" fill="#32465a">PurchaseOrderSet (EKKO) · ItemSet (EKPO)</text>
+  <text x="560" y="463" text-anchor="middle" font-size="11" fill="#32465a">SupplierSet (LFA1) · ApprovalHistorySet</text>
+
+  <!-- Layer 3: S/4HANA ABAP RAP Reference Layer -->
+  <rect x="770" y="92" width="310" height="405" rx="12" fill="#ffffff" stroke="#5b738b" stroke-width="2" stroke-dasharray="6,4" filter="url(#shadow)"/>
+  <rect x="770" y="92" width="310" height="42" rx="12" fill="#354a5f"/>
+  <rect x="770" y="118" width="310" height="16" fill="#354a5f"/>
+  <text x="925" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3. S/4HANA ABAP RAP Reference</text>
+
+  <rect x="790" y="150" width="270" height="72" rx="8" fill="#f4f6f8" stroke="#c8d2dc"/>
+  <text x="925" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#354a5f">Service Definition &amp; OData</text>
+  <text x="925" y="191" text-anchor="middle" font-size="11" fill="#32465a">ZUI_PURCHASEORDER_O4.srvd.srvdsrv</text>
+  <text x="925" y="207" text-anchor="middle" font-size="11" fill="#556b82">Exposes ZC_PurchaseOrderTP &amp; Child Entities</text>
+
+  <rect x="790" y="236" width="270" height="86" rx="8" fill="#f4f6f8" stroke="#c8d2dc"/>
+  <text x="925" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#354a5f">ABAP RAP Behavior &amp; Pool</text>
+  <text x="925" y="277" text-anchor="middle" font-size="11" fill="#32465a">ZI_PurchaseOrder.bdef · ZC_PurchaseOrderTP.bdef</text>
+  <text x="925" y="294" text-anchor="middle" font-size="11" fill="#32465a">ZBP_I_PURCHASEORDER (EML, SoD, M_BEST_WRK)</text>
+  <text x="925" y="310" text-anchor="middle" font-size="11" fill="#556b82">Draft-enabled · Validations · Determinations</text>
+
+  <rect x="790" y="336" width="270" height="72" rx="8" fill="#f4f6f8" stroke="#c8d2dc"/>
+  <text x="925" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#354a5f">ABAP CDS View Entities</text>
+  <text x="925" y="377" text-anchor="middle" font-size="11" fill="#32465a">ZI_PurchaseOrder · ZI_PurchaseOrderItem</text>
+  <text x="925" y="393" text-anchor="middle" font-size="11" fill="#556b82">ZC_PurchaseOrderTP + UI Metadata Extension</text>
+
+  <rect x="790" y="422" width="270" height="56" rx="8" fill="#f4f6f8" stroke="#c8d2dc"/>
+  <text x="925" y="444" text-anchor="middle" font-size="12" font-weight="700" fill="#354a5f">DDIC Tables &amp; ABAP Unit</text>
+  <text x="925" y="462" text-anchor="middle" font-size="11" fill="#556b82">zpo_header · zpo_item · zpo_audit_log · ZCL_PO_APPROVAL_TEST</text>
+
+  <!-- Arrows -->
+  <line x1="350" y1="245" x2="402" y2="245" stroke="#0a6ed1" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="376" y="236" text-anchor="middle" font-size="10" font-weight="700" fill="#0a6ed1">HTTP/JSON</text>
+
+  <line x1="715" y1="245" x2="767" y2="245" stroke="#5b738b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowDashed)"/>
+  <text x="741" y="236" text-anchor="middle" font-size="10" font-weight="700" fill="#5b738b">Mirrors</text>
+
+  <!-- Footer QA & Verification Bar -->
+  <rect x="40" y="518" width="1040" height="76" rx="10" fill="#ffffff" stroke="#cbd5e1" filter="url(#shadow)"/>
+  <text x="65" y="544" font-size="13" font-weight="700" fill="#1d2d3e">Automated Verification &amp; Quality Assurance</text>
+  <text x="65" y="566" font-size="12" fill="#32465a">
+    • API Integration Suite (tests/api.test.js): $metadata, $filter/$expand, RBAC, Segregation of Duties, State Transitions
+  </text>
+  <text x="65" y="584" font-size="12" fill="#32465a">
+    • Browser E2E Suite (tests/e2e_ui_test.py): Headless Chrome + Selenium verification of SAPUI5 Horizon UI &amp; MockServer
+  </text>
+</svg>
